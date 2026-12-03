@@ -4,7 +4,7 @@ A task provides a JSON batch of legal Excel ranges. The app must deliver the sum
 
 ## Native DSH sessions
 
-Each of the twelve inputs was run from two frozen project states. Both had the same four-level function library. Each fresh session had a four-step cap and a 1,200-token output limit per model request. The headless host used the real AgentLoop and ToolRuntime. The model was shown project extension and discovery schemas. The released configuration used typed lookup, a receipt-scoped prompt, original-input binding and terminal tool delivery.
+Each of the twelve inputs was run from two frozen project states. Both snapshots used the same DSHRSI plugin and the same four-level function library. In the public CSV, `parent` identifies the project configuration copied into the learning draft. It retrieved tools by description, used the existing Actor prompt and relied on the model to write the final receipt. The `released` rows use the configuration accepted after the change. Each fresh session had a four-step cap and a 1,200-token output limit per model request. The headless host used the real AgentLoop and ToolRuntime. The model was shown project extension and discovery schemas. The released configuration used typed lookup, a receipt-scoped prompt, original-input binding and terminal tool delivery.
 
 The parent delivered 1/12 and hit the step limit nine times. The release delivered 12/12. Eleven completions were delivered by the host from a terminal tool result and one by the model. An independent geometry check validated the numeric deliveries. There were no transport failures. The measured gain belongs to the configuration acting with the shared library.
 
