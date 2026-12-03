@@ -1,0 +1,143 @@
+{
+  "revision": "b37b033b585ad5e575afeccadb426ea41bc6cea4",
+  "fixtureFiles": [
+    "range-include.js",
+    "range-exclude.js"
+  ],
+  "contract": "Default npm range options. Take every literal range/version pair with no options argument, deduplicate ordered inputs and exclude identical development inputs. Score exact true/false; invalid output or tool error is incorrect.",
+  "development": "Project examples fixed before scoring. Up to three free model drafts; first prompt gives the task and I/O interface without any fixture or feedback. Later prompts show only the previous draft and development failures. Stop when all development examples pass or three drafts used. No held-out grading until freeze.",
+  "arms": [
+    "literal version equality fallback",
+    "first model-authored program without feedback",
+    "last program accepted by the DSHRSI paired gate",
+    "npm semver 7.8.5 reference library"
+  ],
+  "groups": {
+    "retention": [
+      [
+        "7.3.9",
+        "7.3.9",
+        true
+      ],
+      [
+        "7.3.9",
+        "7.4.0",
+        false
+      ],
+      [
+        "0.8.4",
+        "0.8.4",
+        true
+      ]
+    ],
+    "target": [
+      [
+        "^3.7.2",
+        "3.9.1",
+        true
+      ],
+      [
+        "~2.5.4",
+        "2.5.8",
+        true
+      ],
+      [
+        "4.7.x",
+        "4.7.8",
+        true
+      ],
+      [
+        ">=2.4.0 <3.0.0",
+        "2.8.7",
+        true
+      ],
+      [
+        "3.2.1 - 4.3",
+        "4.3.9",
+        true
+      ],
+      [
+        "^0.0.7",
+        "0.0.8",
+        false
+      ],
+      [
+        "1.8 || 2.6",
+        "2.6.7",
+        true
+      ],
+      [
+        "> 3.6",
+        "3.6.5",
+        false
+      ],
+      [
+        "= 6.5.4",
+        "6.5.4",
+        true
+      ]
+    ],
+    "boundary": [
+      [
+        "*",
+        "3.7.1-beta.1",
+        false
+      ],
+      [
+        ">=3.7.1-rc.1 <4",
+        "3.7.1-rc.9",
+        true
+      ],
+      [
+        ">=3.7.1-rc.1 <4",
+        "3.7.2-rc.1",
+        false
+      ],
+      [
+        "^0.4",
+        "0.5.0",
+        false
+      ],
+      [
+        "2.7.1+build.2",
+        "2.7.1+build.8",
+        true
+      ],
+      [
+        "",
+        "6.4.2",
+        true
+      ],
+      [
+        "<2.8",
+        "2.8.0-alpha.1",
+        false
+      ],
+      [
+        ">*",
+        "2.8.4",
+        false
+      ],
+      [
+        "~> 2.4.7",
+        "2.4.8",
+        true
+      ],
+      [
+        "4.2.1-alpha.10",
+        "4.2.1-alpha.10+linux",
+        true
+      ],
+      [
+        "<=4.x",
+        "4.99.0",
+        true
+      ],
+      [
+        "^0.0",
+        "0.0.9",
+        true
+      ]
+    ]
+  }
+}
