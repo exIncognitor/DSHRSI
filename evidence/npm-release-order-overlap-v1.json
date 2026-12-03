@@ -1,0 +1,26 @@
+{
+  "pairs": 755,
+  "natural": 739,
+  "frozen": 755,
+  "reference": 755,
+  "overlap": [
+    {
+      "package": "vue",
+      "a": "3.4.0-rc.3",
+      "b": "3.4.0"
+    }
+  ],
+  "packagesWithoutDevelopmentPairs": [
+    "typescript",
+    "react",
+    "vite",
+    "next",
+    "eslint",
+    "express",
+    "zod",
+    "prettier",
+    "lodash",
+    "ajv",
+    "fastify"
+  ]
+}

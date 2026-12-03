@@ -1,0 +1,44 @@
+{
+  "drafts": [
+    {
+      "source": "",
+      "tokens": 2114,
+      "provider": "free",
+      "model": "deepseek-v4.1-flash-free",
+      "decision": "invalid-source",
+      "developmentFailures": 1
+    },
+    {
+      "source": "function compareSemver(left, right) {\n  const parse = v => {\n    const m = /^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+([0-9A-Za-z.-]+))?$/.exec(v);\n    return {\n      major: +m[1], minor: +m[2], patch: +m[3],\n      pre: m[4] ? m[4].split('.') : []\n    };\n  };\n  const a = parse(left), b = parse(right);\n  for (const k of ['major', 'minor', 'patch']) {\n    if (a[k] !== b[k]) return a[k] < b[k] ? '-1' : '1';\n  }\n  const pa = a.pre, pb = b.pre;\n  if (pa.length === 0 && pb.length === 0) return '0';\n  if (pa.length === 0) return '1';\n  if (pb.length === 0) return '-1';\n  const len = Math.max(pa.length, pb.length);\n  for (let i = 0; i < len; i++) {\n    const x = pa[i], y = pb[i];\n    if (x === undefined) return '-1';\n    if (y === undefined) return '1';\n    const xn = /^\\d+$/.test(x), yn = /^\\d+$/.test(y);\n    if (xn && yn) {\n      const xi = +x, yi = +y;\n      if (xi !== yi) return xi < yi ? '-1' : '1';\n    } else if (xn) {\n      return '-1';\n    } else if (yn) {\n      return '1';\n    } else if (x !== y) {\n      return x < y ? '-1' : '1';\n    }\n  }\n  return '0';\n}\n\n(json => {\n  const o = JSON.parse(json);\n  return compareSemver(o.left, o.right);\n})(input)",
+      "tokens": 586,
+      "provider": "paid",
+      "model": "deepseek-flash",
+      "decision": "invalid-source",
+      "developmentFailures": 1
+    },
+    {
+      "source": "(json => {\n  const parse = v => {\n    const m = /^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+([0-9A-Za-z.-]+))?$/.exec(v);\n    return {\n      major: +m[1], minor: +m[2], patch: +m[3],\n      pre: m[4] ? m[4].split('.') : []\n    };\n  };\n  const o = JSON.parse(json);\n  const a = parse(o.left), b = parse(o.right);\n  for (const k of ['major', 'minor', 'patch']) {\n    if (a[k] !== b[k]) return a[k] < b[k] ? '-1' : '1';\n  }\n  const pa = a.pre, pb = b.pre;\n  if (pa.length === 0 && pb.length === 0) return '0';\n  if (pa.length === 0) return '1';\n  if (pb.length === 0) return '-1';\n  const len = Math.max(pa.length, pb.length);\n  for (let i = 0; i < len; i++) {\n    const x = pa[i], y = pb[i];\n    if (x === undefined) return '-1';\n    if (y === undefined) return '1';\n    const xn = /^\\d+$/.test(x), yn = /^\\d+$/.test(y);\n    if (xn && yn) {\n      const xi = +x, yi = +y;\n      if (xi !== yi) return xi < yi ? '-1' : '1';\n    } else if (xn) {\n      return '-1';\n    } else if (yn) {\n      return '1';\n    } else if (x !== y) {\n      return x < y ? '-1' : '1';\n    }\n  }\n  return '0';\n})",
+      "tokens": 1071,
+      "provider": "paid",
+      "model": "deepseek-flash",
+      "decision": "accept",
+      "developmentFailures": 0
+    }
+  ],
+  "selected": 2,
+  "tree": "83e8951c16f648e18ae13a5e796f8689f359bb67d382f8100757fff5210a4ef2",
+  "releases": [
+    {
+      "episode": "semver-author-3",
+      "tree": "83e8951c16f648e18ae13a5e796f8689f359bb67d382f8100757fff5210a4ef2",
+      "receipt": {
+        "digest": "6c65f32513a46c6ad192eba6d1a3430fef22466b95218cc258a8266a0c42f73a",
+        "parentHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "candidateHash": "83e8951c16f648e18ae13a5e796f8689f359bb67d382f8100757fff5210a4ef2",
+        "gained": 5,
+        "lost": 0,
+        "cases": 12
+      }
+    }
+  ]
+}

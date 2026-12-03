@@ -1,5 +1,7 @@
 # Evaluation
 
+[Cross-domain studies and offline replay](TRANSFER-STUDIES.md)
+
 ## HiTab column addressing
 
 Given header cells, merge rectangles and a target label path, return a unique column index or abstain on ambiguity. We derive queries from the annotated header trees of [HiTab](https://github.com/microsoft/HiTab/tree/d179602662b490249baf068a76fbe4137029126e). Only the grader uses those trees. Results count an abstention on an ambiguous reference as correct. The confirmation panel uses all 540 dev tables, checked for overlap with train and test table IDs. Four invalid tables remain in the denominator.

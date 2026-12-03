@@ -1,0 +1,250 @@
+{
+  "release": "83e8951c16f648e18ae13a5e796f8689f359bb67d382f8100757fff5210a4ef2",
+  "sourceSHA256": "df547b3302b90b86936d2ff08a36577f327c7681c23f4da785cebdfa82cb8a4e",
+  "rows": [
+    {
+      "package": "typescript",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "react",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 61,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "vue",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 61,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "vite",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 60,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "next",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 59,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "eslint",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 62,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "express",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 63,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "zod",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 62,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "prettier",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 61,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "lodash",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "ajv",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 62,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    },
+    {
+      "package": "fastify",
+      "versions": 64,
+      "pairs": 63,
+      "stats": {
+        "natural": {
+          "correct": 62,
+          "fullOrder": false
+        },
+        "frozen": {
+          "correct": 63,
+          "fullOrder": true
+        },
+        "reference": {
+          "correct": 63,
+          "fullOrder": true
+        }
+      }
+    }
+  ],
+  "totals": {
+    "natural": {
+      "correct": 739,
+      "fullOrders": 2
+    },
+    "frozen": {
+      "correct": 756,
+      "fullOrders": 12
+    },
+    "reference": {
+      "correct": 756,
+      "fullOrders": 12
+    }
+  },
+  "pairs": 756,
+  "versions": 768
+}

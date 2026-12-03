@@ -1,0 +1,26 @@
+{
+  "packages": [
+    "typescript",
+    "react",
+    "vue",
+    "vite",
+    "next",
+    "eslint",
+    "express",
+    "zod",
+    "prettier",
+    "lodash",
+    "ajv",
+    "fastify"
+  ],
+  "cutoffExclusive": "2025-01-01T00:00:00.000Z",
+  "perPackage": 64,
+  "selection": "All listed packages; pick the most recent up to 64 valid SemVer versions from public npm publication timestamps strictly before cutoff. Chronological order with version string breaking timestamp ties. Use every adjacent pair once, compare three-way precedence; also stably sort the entire original window. No filtering on comparator outcomes.",
+  "arms": [
+    "en numeric Intl.Collator",
+    "already frozen DSHRSI QuickJS version-order tool",
+    "npm semver 7.8.5 compare"
+  ],
+  "freeze": "evidence/semver-order-candidates-v1.json",
+  "scope": "Chronological neighbours are correlated. Summarize by package and report full orders. Follow-up selected after official order fixture accuracy was known; no changes to the accepted program."
+}

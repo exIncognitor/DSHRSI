@@ -1,0 +1,178 @@
+{
+  "n": 20,
+  "selection": {
+    "rows": 68,
+    "nonStringVersion": 0,
+    "explicitOptions": 48,
+    "duplicate": 0,
+    "overlapWithDevelopment": 0
+  },
+  "arms": {
+    "naturalSort": 11,
+    "first": 0,
+    "frozen": 19,
+    "reference": 20
+  },
+  "rows": [
+    {
+      "id": "7cac8eb9396eeb65078966105f97824e9e1a641cc3ac1119406c1ff4ab8a79e3",
+      "label": 1,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "84a33f28d8a76b191a63c5caffcc90a62b8ce980a2c0a9b25e54a54051cccb8b",
+      "label": -1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "4d8cc3f6a06eff34f599bc1dc6483cf4229044cb44868efff17cc9f46e139fc9",
+      "label": -1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "b9cb63a4ebead83ee7545fd7572d81cdb40b3dc4c4db75254f7c958d983c2c1d",
+      "label": -1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "cdc11f4ccdf2b96ac9356b6bf558dfebf1e2c33bf67ea30a4af850f63a5f3065",
+      "label": -1,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "54b8964415bdabba23c6d2a0d2e2aa5e473618c89ae3a3687f8c277381bf7e79",
+      "label": -1,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "b799f901f7f5dc4839d0020e1c425492865df27b41bda6f5f70a4bafe85f6ed7",
+      "label": -1,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "a90459e0227328631ff8cdb9f2ee8c738429c2a4d35e3b37a873ab011e9201f1",
+      "label": -1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "fba35f78274c93a45884d5abd4916010ef06e9c6e987dea032e65d6dd5a2d6ec",
+      "label": -1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "349906a314d566c493eb1284e0220f61a606e4264f3ae69014e26056acf33c22",
+      "label": 1,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "9204aaa1475411fc65dee865f8f32a790e81c5796f6a0ce9942762b405ccb134",
+      "label": 1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "8a564aa344e5bebd80dd5f623370b059badcda9741fd909b28638dc2e606190f",
+      "label": 1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "307a07f8052ea3d27a2ce4a1a14f8c0c4c9cb5bc8e6ab2f878f8fcd7e0d5e289",
+      "label": 1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "6026ab6c1fc3fde48574003c2550b0953f23d71a9bf95778a0da210a6684bdd4",
+      "label": 1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "1f645b5f39b66e6febdb4e4c597f022a14f404c0ca62e530d39b224cea8d719b",
+      "label": -1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "2c7107dcdefec360f3c57a5f9f198b7c6ba2eda151ea944c2dd72e9b880fb6aa",
+      "label": 1,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "b8844e85300db31355edd41a425f0fe58c0ca816434f6029ea57c6fdc26c2b40",
+      "label": 1,
+      "naturalSort": true,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "fc0d5bf4f42a86789c6df300a6dfce39b22fe03d82fc3cfd350851d2a24ce265",
+      "label": 0,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "1b72b640f193baa9828e70ec9ade46be4597d7221012f3a4e26b569cec5b1eea",
+      "label": 0,
+      "naturalSort": false,
+      "first": false,
+      "frozen": true,
+      "reference": true
+    },
+    {
+      "id": "c1a89c9f9dc93de7f5a5aa4ed2cc201a41e11f4500d09b374934a1139bbb9d72",
+      "label": 0,
+      "naturalSort": false,
+      "first": false,
+      "frozen": false,
+      "reference": true
+    }
+  ]
+}

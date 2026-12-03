@@ -1,0 +1,12 @@
+{
+  "phase": "Before any candidate returned and before test scoring",
+  "failedFreeDispatches": 2,
+  "freeProvider": "hms-free",
+  "failure": "ABORTED",
+  "replacementProvider": "deepseek-account",
+  "model": "deepseek-flash",
+  "candidateLimit": 3,
+  "reasoningEffort": "off",
+  "maxOutputTokens": 3800,
+  "scope": "Authoring only; development cases, release policy and held-out fixture inclusion follow the original plan."
+}

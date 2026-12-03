@@ -1,0 +1,83 @@
+{
+  "revision": "b37b033b585ad5e575afeccadb426ea41bc6cea4",
+  "fixtureFiles": [
+    "comparisons.js",
+    "equality.js"
+  ],
+  "contract": "Separate follow-up after the range study. Compare the precedence of two versions for dependency update ordering. Freeze before running the separate upstream order/equality fixtures. Include default-option string pairs, one vote each. Order of inputs is reversed when the first SHA256 byte of the JSON string pair is odd; exclude unordered pairs seen in development.",
+  "development": "At most three returned model drafts. First prompt only task and signature. Later prompts receive development failures only. Same store, host resource gate and freeze protocol as range study. No range-checking score is changed. Free preferred; two aborted long free calls in this study permit using the already-authorized paid route if a new short free attempt fails.",
+  "arms": [
+    "English numeric collation via Intl.Collator",
+    "first generated comparator",
+    "frozen DSHRSI comparator",
+    "npm semver 7.8.5 reference"
+  ],
+  "groups": {
+    "retention": [
+      [
+        "6.12.4",
+        "6.8.1",
+        1
+      ],
+      [
+        "4.3.7",
+        "4.3.7",
+        0
+      ],
+      [
+        "0.6.4",
+        "0.8.1",
+        -1
+      ]
+    ],
+    "target": [
+      [
+        "3.4.0-rc.3",
+        "3.4.0",
+        -1
+      ],
+      [
+        "3.8.4",
+        "3.8.4+linux",
+        0
+      ],
+      [
+        "v5.2.0",
+        "5.2.0",
+        0
+      ],
+      [
+        "8.4.2-2",
+        "8.4.2-alpha",
+        -1
+      ]
+    ],
+    "boundary": [
+      [
+        "4.6.2-alpha.12",
+        "4.6.2-alpha.4",
+        1
+      ],
+      [
+        "5.6.7-beta",
+        "5.6.7-beta.1",
+        -1
+      ],
+      [
+        "8.3.1+20",
+        "8.3.1+10",
+        0
+      ],
+      [
+        "0.7.0-rc.A",
+        "0.7.0-rc.a",
+        -1
+      ],
+      [
+        "1.4.8-a.1",
+        "1.4.8-a",
+        1
+      ]
+    ]
+  }
+}

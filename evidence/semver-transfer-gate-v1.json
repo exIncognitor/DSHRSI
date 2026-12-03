@@ -1,0 +1,26 @@
+{
+  "stages": [
+    {
+      "draft": 1,
+      "decision": "retain",
+      "gained": 1,
+      "lost": 3,
+      "cases": 24
+    },
+    {
+      "draft": 2,
+      "decision": "retain",
+      "gained": 9,
+      "lost": 3,
+      "cases": 24
+    },
+    {
+      "draft": 3,
+      "decision": "retain",
+      "gained": 12,
+      "lost": 3,
+      "cases": 24
+    }
+  ],
+  "selected": -1
+}
