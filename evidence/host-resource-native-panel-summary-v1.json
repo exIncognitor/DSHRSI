@@ -1,0 +1,31 @@
+{
+  "driver": "native DSH AgentLoop; model schemas filtered to project extensions and discovery",
+  "provider": "deepseek-account",
+  "model": "deepseek-flash",
+  "arms": {
+    "parent": {
+      "n": 12,
+      "exact": 1,
+      "concluded": 0,
+      "stepLimit": 9,
+      "infra": 0,
+      "modelRequests": 45,
+      "toolResults": 262,
+      "tokens": 143652,
+      "tree": "43bd586c4faf553daaf3a094b50d00cce174edc280214e8353018cc270e9c887"
+    },
+    "released": {
+      "n": 12,
+      "exact": 12,
+      "concluded": 11,
+      "stepLimit": 0,
+      "infra": 0,
+      "modelRequests": 13,
+      "toolResults": 13,
+      "tokens": 17747,
+      "tree": "363ef11eb72355b2bd27888d3c5fcc1df5e5b28ffb952cbb8e90a828aab182d0"
+    }
+  },
+  "pairedGains": 11,
+  "pairedLosses": 0
+}

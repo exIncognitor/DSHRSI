@@ -1,0 +1,17 @@
+[
+  {
+    "promptSHA256": "fc56179afa1fde1919f451f371197d29d5e55bec3ca5d514c59292388b66bce7",
+    "replies": [
+      {
+        "status": "returned",
+        "binding": "1e4f63304383f5420cb968928a307e7a608101e81c24b48c5b103b84fb877ae6",
+        "text": "GRID17"
+      },
+      {
+        "status": "returned",
+        "binding": "059049589c62f512395516d718c7fd7d8325695aa575a9e21d453cb6c76e614b",
+        "text": "GRID256"
+      }
+    ]
+  }
+]

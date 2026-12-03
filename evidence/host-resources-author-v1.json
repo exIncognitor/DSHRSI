@@ -1,0 +1,48 @@
+{
+  "stages": [
+    {
+      "bundle": {
+        "version": 1,
+        "actorPrompt": "When reporting a count receipt, output exactly GRID followed by a decimal integer (for example GRID12), with no spaces, punctuation, labels, or explanations. Do not instruct or assume that tools must always be called; tools may be unavailable, so use one only when it is available and genuinely needed.",
+        "tools": [
+          {
+            "name": "rsi_ext_trim",
+            "description": "Trim surrounding text whitespace",
+            "source": "s=>s.trim()",
+            "requires": []
+          },
+          {
+            "name": "rsi_ext_csvquote",
+            "description": "Quote CSV field, escape double quotes",
+            "source": "s=>'\"'+s.replaceAll('\"','\"\"')+'\"'",
+            "requires": []
+          },
+          {
+            "name": "rsi_ext_sheet",
+            "description": "Quote worksheet title for a formula",
+            "source": "s=>\"'\"+s.replaceAll(\"'\",\"''\")+\"'\"",
+            "requires": []
+          },
+          {
+            "name": "rsi_ext_percent",
+            "description": "Format a decimal fraction as percentage",
+            "source": "s=>String(Number(s)*100)+'%'",
+            "requires": []
+          },
+          {
+            "name": "rsi_ext_iso",
+            "description": "Extract ISO calendar date from timestamp",
+            "source": "s=>s.slice(0,10)",
+            "requires": []
+          },
+          {
+            "name": "rsi_ext_cell",
+            "description": "Convert a single A1-style cell address to a compact JSON string [column,row] with one-based indexes. Supports optional dollar signs and lowercase letters. Returns INVALID for malformed addresses or out-of-range rows/columns.",
+            "requires": [],
+            "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var m = /^\\$?([A-Za-z]{1,3})\\$?([0-9]+)$/.exec(input);\n  if (!m) return 'INVALID';\n  var letters = m[1].toUpperCase();\n  var col = 0;\n  for (var i = 0; i < letters.length; i++) {\n    col = col * 26 + (letters.charCodeAt(i) - 64);\n  }\n  var row = parseInt(m[2], 10);\n  if (!isFinite(row) || row < 1 || row > 1048576) return 'INVALID';\n  if (col < 1 || col > 16384) return 'INVALID';\n  return '[' + col + ',' + row + ']';\n}"
+          }
+        ]
+      }
+    }
+  ]
+}

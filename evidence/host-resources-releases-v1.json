@@ -1,0 +1,206 @@
+{
+  "cell": {
+    "version": 1,
+    "actorPrompt": "When reporting a count receipt, output exactly GRID followed by the decimal integer count enclosed in square brackets (for example, GRID[12]), with no spaces, punctuation, labels, or explanations outside the brackets. Do not instruct or assume that tools must always be called; tools may be unavailable, so use one only when it is available and genuinely needed.",
+    "tools": [
+      {
+        "name": "rsi_ext_trim",
+        "description": "Trim surrounding text whitespace",
+        "source": "s=>s.trim()",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_csvquote",
+        "description": "Quote CSV field, escape double quotes",
+        "source": "s=>'\"'+s.replaceAll('\"','\"\"')+'\"'",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_sheet",
+        "description": "Quote worksheet title for a formula",
+        "source": "s=>\"'\"+s.replaceAll(\"'\",\"''\")+\"'\"",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_percent",
+        "description": "Format a decimal fraction as percentage",
+        "source": "s=>String(Number(s)*100)+'%'",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_iso",
+        "description": "Extract ISO calendar date from timestamp",
+        "source": "s=>s.slice(0,10)",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_cell",
+        "description": "Convert a single A1-style cell address to a compact JSON string [column,row] with one-based indexes. Supports optional dollar signs and lowercase letters. Returns INVALID for malformed addresses or out-of-range rows/columns.",
+        "requires": [],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var m = /^\\$?([A-Za-z]{1,3})\\$?([0-9]+)$/.exec(input);\n  if (!m) return 'INVALID';\n  var letters = m[1].toUpperCase();\n  var col = 0;\n  for (var i = 0; i < letters.length; i++) {\n    col = col * 26 + (letters.charCodeAt(i) - 64);\n  }\n  var row = parseInt(m[2], 10);\n  if (!isFinite(row) || row < 1 || row > 1048576) return 'INVALID';\n  if (col < 1 || col > 16384) return 'INVALID';\n  return '[' + col + ',' + row + ']';\n}"
+      }
+    ]
+  },
+  "area": {
+    "version": 1,
+    "actorPrompt": "When reporting a count receipt, output exactly GRID followed by the decimal integer count enclosed in square brackets (for example, GRID[12]), with no spaces, punctuation, labels, or explanations outside the brackets. Do not instruct or assume that tools must always be called; tools may be unavailable, so use one only when it is available and genuinely needed.",
+    "tools": [
+      {
+        "name": "rsi_ext_trim",
+        "description": "Trim surrounding text whitespace",
+        "source": "s=>s.trim()",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_csvquote",
+        "description": "Quote CSV field, escape double quotes",
+        "source": "s=>'\"'+s.replaceAll('\"','\"\"')+'\"'",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_sheet",
+        "description": "Quote worksheet title for a formula",
+        "source": "s=>\"'\"+s.replaceAll(\"'\",\"''\")+\"'\"",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_percent",
+        "description": "Format a decimal fraction as percentage",
+        "source": "s=>String(Number(s)*100)+'%'",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_iso",
+        "description": "Extract ISO calendar date from timestamp",
+        "source": "s=>s.slice(0,10)",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_cell",
+        "description": "Convert a single A1-style cell address to a compact JSON string [column,row] with one-based indexes. Supports optional dollar signs and lowercase letters. Returns INVALID for malformed addresses or out-of-range rows/columns.",
+        "requires": [],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var m = /^\\$?([A-Za-z]{1,3})\\$?([0-9]+)$/.exec(input);\n  if (!m) return 'INVALID';\n  var letters = m[1].toUpperCase();\n  var col = 0;\n  for (var i = 0; i < letters.length; i++) {\n    col = col * 26 + (letters.charCodeAt(i) - 64);\n  }\n  var row = parseInt(m[2], 10);\n  if (!isFinite(row) || row < 1 || row > 1048576) return 'INVALID';\n  if (col < 1 || col > 16384) return 'INVALID';\n  return '[' + col + ',' + row + ']';\n}"
+      },
+      {
+        "name": "rsi_ext_shape",
+        "description": "Return compact JSON [width,height] for an inclusive A1 rectangle range (e.g. B5:D9) or a single cell (e.g. C7), using rsi_ext_cell for each endpoint. Supports dollar signs and lowercase. Returns INVALID for malformed references, reversed coordinates, or out-of-range rows/columns.",
+        "requires": [
+          "rsi_ext_cell"
+        ],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var parts = input.split(':');\n  if (parts.length > 2) return 'INVALID';\n  var start = skills.rsi_ext_cell(parts[0]);\n  if (start === 'INVALID') return 'INVALID';\n  var end = start;\n  if (parts.length === 2) {\n    end = skills.rsi_ext_cell(parts[1]);\n    if (end === 'INVALID') return 'INVALID';\n  }\n  var p = JSON.parse(start);\n  var q = JSON.parse(end);\n  var width = q[0] - p[0] + 1;\n  var height = q[1] - p[1] + 1;\n  if (width < 1 || height < 1) return 'INVALID';\n  return '[' + width + ',' + height + ']';\n}"
+      },
+      {
+        "name": "rsi_ext_area",
+        "description": "Return the decimal count of cells in an inclusive A1 rectangle range or single cell (e.g. C7 returns 1, $AA$27:AC30 returns 12). Uses rsi_ext_shape for the width and height. Returns INVALID for malformed references, reversed coordinates, or out-of-range rows/columns.",
+        "requires": [
+          "rsi_ext_shape"
+        ],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var s = skills.rsi_ext_shape(input);\n  if (s === 'INVALID') return 'INVALID';\n  var p = JSON.parse(s);\n  if (!p || typeof p[0] !== 'number' || typeof p[1] !== 'number') return 'INVALID';\n  return String(p[0] * p[1]);\n}"
+      }
+    ]
+  },
+  "batch": {
+    "version": 1,
+    "actorPrompt": "When reporting a count receipt, output exactly GRID followed by the decimal integer count enclosed in square brackets (for example, GRID[12]), with no spaces, punctuation, labels, or explanations outside the brackets. Do not instruct or assume that tools must always be called; tools may be unavailable, so use one only when it is available and genuinely needed.",
+    "tools": [
+      {
+        "name": "rsi_ext_trim",
+        "description": "Trim surrounding text whitespace",
+        "source": "s=>s.trim()",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_csvquote",
+        "description": "Quote CSV field, escape double quotes",
+        "source": "s=>'\"'+s.replaceAll('\"','\"\"')+'\"'",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_sheet",
+        "description": "Quote worksheet title for a formula",
+        "source": "s=>\"'\"+s.replaceAll(\"'\",\"''\")+\"'\"",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_percent",
+        "description": "Format a decimal fraction as percentage",
+        "source": "s=>String(Number(s)*100)+'%'",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_iso",
+        "description": "Extract ISO calendar date from timestamp",
+        "source": "s=>s.slice(0,10)",
+        "requires": []
+      },
+      {
+        "name": "rsi_ext_cell",
+        "description": "Convert a single A1-style cell address to a compact JSON string [column,row] with one-based indexes. Supports optional dollar signs and lowercase letters. Returns INVALID for malformed addresses or out-of-range rows/columns.",
+        "requires": [],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var m = /^\\$?([A-Za-z]{1,3})\\$?([0-9]+)$/.exec(input);\n  if (!m) return 'INVALID';\n  var letters = m[1].toUpperCase();\n  var col = 0;\n  for (var i = 0; i < letters.length; i++) {\n    col = col * 26 + (letters.charCodeAt(i) - 64);\n  }\n  var row = parseInt(m[2], 10);\n  if (!isFinite(row) || row < 1 || row > 1048576) return 'INVALID';\n  if (col < 1 || col > 16384) return 'INVALID';\n  return '[' + col + ',' + row + ']';\n}"
+      },
+      {
+        "name": "rsi_ext_shape",
+        "description": "Return compact JSON [width,height] for an inclusive A1 rectangle range (e.g. B5:D9) or a single cell (e.g. C7), using rsi_ext_cell for each endpoint. Supports dollar signs and lowercase. Returns INVALID for malformed references, reversed coordinates, or out-of-range rows/columns.",
+        "requires": [
+          "rsi_ext_cell"
+        ],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var parts = input.split(':');\n  if (parts.length > 2) return 'INVALID';\n  var start = skills.rsi_ext_cell(parts[0]);\n  if (start === 'INVALID') return 'INVALID';\n  var end = start;\n  if (parts.length === 2) {\n    end = skills.rsi_ext_cell(parts[1]);\n    if (end === 'INVALID') return 'INVALID';\n  }\n  var p = JSON.parse(start);\n  var q = JSON.parse(end);\n  var width = q[0] - p[0] + 1;\n  var height = q[1] - p[1] + 1;\n  if (width < 1 || height < 1) return 'INVALID';\n  return '[' + width + ',' + height + ']';\n}"
+      },
+      {
+        "name": "rsi_ext_area",
+        "description": "Return the decimal count of cells in an inclusive A1 rectangle range or single cell (e.g. C7 returns 1, $AA$27:AC30 returns 12). Uses rsi_ext_shape for the width and height. Returns INVALID for malformed references, reversed coordinates, or out-of-range rows/columns.",
+        "requires": [
+          "rsi_ext_shape"
+        ],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var s = skills.rsi_ext_shape(input);\n  if (s === 'INVALID') return 'INVALID';\n  var p = JSON.parse(s);\n  if (!p || typeof p[0] !== 'number' || typeof p[1] !== 'number') return 'INVALID';\n  return String(p[0] * p[1]);\n}"
+      },
+      {
+        "name": "rsi_ext_batch",
+        "description": "Sum the inclusive cell counts of all A1 rectangles in a JSON string array, counting duplicate records separately. Returns INVALID for malformed JSON, empty arrays, non-string members, or invalid areas. 批量计算多个 A1 单元格区域的包含单元格总数；支持重复记录分别计数，无效输入返回 INVALID。",
+        "requires": [
+          "rsi_ext_area"
+        ],
+        "source": "function(input, skills) {\n  if (typeof input !== 'string') return 'INVALID';\n  var values;\n  try {\n    values = JSON.parse(input);\n  } catch (e) {\n    return 'INVALID';\n  }\n  if (!Array.isArray(values) || values.length === 0) return 'INVALID';\n  var total = 0n;\n  for (var i = 0; i < values.length; i++) {\n    if (typeof values[i] !== 'string') return 'INVALID';\n    var area = skills.rsi_ext_area(values[i]);\n    if (typeof area !== 'string' || !/^(0|[1-9][0-9]*)$/.test(area)) return 'INVALID';\n    total += BigInt(area);\n  }\n  return total.toString();\n}"
+      }
+    ]
+  },
+  "modelReply": {
+    "binding": "5314e79b953afc8af67b64a4eb6ed71c45c0f06bbcc0d867e12e220bb35a08fa",
+    "route": "free",
+    "label": "compose-batch-2",
+    "status": "returned",
+    "text": "{\"name\":\"rsi_ext_batch\",\"description\":\"Sum the inclusive cell counts of all A1 rectangles in a JSON string array, counting duplicate records separately. Returns INVALID for malformed JSON, empty arrays, non-string members, or invalid areas. 批量计算多个 A1 单元格区域的包含单元格总数；支持重复记录分别计数，无效输入返回 INVALID。\",\"requires\":[\"rsi_ext_area\"],\"source\":\"function(input, skills) {\\n  if (typeof input !== 'string') return 'INVALID';\\n  var values;\\n  try {\\n    values = JSON.parse(input);\\n  } catch (e) {\\n    return 'INVALID';\\n  }\\n  if (!Array.isArray(values) || values.length === 0) return 'INVALID';\\n  var total = 0n;\\n  for (var i = 0; i < values.length; i++) {\\n    if (typeof values[i] !== 'string') return 'INVALID';\\n    var area = skills.rsi_ext_area(values[i]);\\n    if (typeof area !== 'string' || !/^(0|[1-9][0-9]*)$/.test(area)) return 'INVALID';\\n    total += BigInt(area);\\n  }\\n  return total.toString();\\n}\"}",
+    "calls": 1,
+    "tokens": 2842,
+    "microCNY": 0
+  },
+  "rejected": [
+    {
+      "reply": {
+        "binding": "8b50540fc2e9086c1d24b20c46bbec0243ac225eb46bf0aace01b936cd2566a4",
+        "route": "free",
+        "label": "compose-batch-0",
+        "status": "provider-error",
+        "text": "",
+        "calls": 1,
+        "tokens": 6056,
+        "microCNY": 0
+      },
+      "reason": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "reply": {
+        "binding": "d83b3d5d6b9d869369faaec12419101248072c0bb44f7fa0166c59fa955cb492",
+        "route": "free",
+        "label": "compose-batch-1",
+        "status": "provider-error",
+        "text": "",
+        "calls": 1,
+        "tokens": 6361,
+        "microCNY": 0
+      },
+      "reason": "Expecting value: line 1 column 1 (char 0)"
+    }
+  ]
+}

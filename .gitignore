@@ -1,0 +1,9 @@
+node_modules/
+lib/
+coverage/
+.codex-tmp/
+__pycache__/
+.dsh-rsi/
+/history/
+/key.txt
+*.tgz
