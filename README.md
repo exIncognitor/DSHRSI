@@ -45,7 +45,7 @@ flowchart TD
 | **DSHRSI 冻结工具** | **12/12** | **756/756** |
 | npm semver 参考库 | 12/12 | 756/756 |
 
-每包取同一日期前最后发布的 64 个版本，评分期间直接执行工具。排除与开发案例重合的一对后，冻结工具仍正确判断 **755/755** 对。另一组 npm 官方优先级样例上，它正确判断 19/20；更复杂的版本范围规则有三份候选被拒绝发布。[快照、失败案例与复算](docs/TRANSFER-STUDIES.md) · [逐包成绩](evidence/npm-release-order-results-v1.json)
+每包取同一日期前最后发布的 64 个版本，评分期间直接执行工具。排除与开发案例重合的一对后，冻结工具仍正确判断 **755/755** 对。另一组 npm 官方优先级样例上，它正确判断 19/20；更复杂的版本范围规则有三份候选被拒绝发布。[快照、失败案例与复算](docs/TRANSFER-STUDIES.md) · [逐包成绩](evidence/npm-release-order-results-v1.json) · [另一场景：航空财报问答及失效分析](docs/TRANSFER-STUDIES.md#航空财报问答ibm-ait-qa)
 
 ### 学到的技能能用在新表上吗？
 

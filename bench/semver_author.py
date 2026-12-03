@@ -10,7 +10,7 @@ from study_provider import transport
 ROOT = Path(__file__).resolve().parents[1]
 ORDER = os.environ.get("DSHRSI_SEMVER_SUITE") == "order"
 CACHE = ROOT / ".dsh-rsi" / ("semver-order-v1" if ORDER else "semver-transfer-v1")
-CACHE.mkdir(exist_ok=True)
+CACHE.mkdir(parents=True,exist_ok=True)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--provider", choices=["paid", "free"], default="free")
 provider = parser.parse_args().provider
