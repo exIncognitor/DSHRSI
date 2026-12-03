@@ -1,0 +1,135 @@
+{
+  "workload": "20 synthetic XLSX tasks; identical model actions replayed across arms; entire workbook package scored excluding save time",
+  "parent": "fixed merged-band lookup: match a label path at any header level",
+  "learned": "failure-derived, host-refined rule published after paired validation",
+  "human": "prewritten full rule",
+  "filesGraded": 60,
+  "sharedModelReplies": 21,
+  "packageExact": {
+    "parent": 11,
+    "learned": 19,
+    "human": 19
+  },
+  "rows": [
+    {
+      "id": "book-00",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-01",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-02",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-03",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-04",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-05",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-06",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-07",
+      "parent": false,
+      "learned": false,
+      "human": false
+    },
+    {
+      "id": "book-08",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-09",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-10",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-11",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-12",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-13",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-14",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-15",
+      "parent": false,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-16",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-17",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-18",
+      "parent": true,
+      "learned": true,
+      "human": true
+    },
+    {
+      "id": "book-19",
+      "parent": false,
+      "learned": true,
+      "human": true
+    }
+  ]
+}
