@@ -1,0 +1,15 @@
+{
+  "n": 168,
+  "passed": 143,
+  "first": 137,
+  "firstSubmitted": 143,
+  "gainedVsFirst": 6,
+  "lostVsFirst": 0,
+  "gainedVsSubmitted": 0,
+  "lostVsSubmitted": 0,
+  "threeCandidates": 64,
+  "percent": 85.12,
+  "reportSHA256": "488cfad14119ad8e0245b7ec15fef7d245ee98fea917398627ea7ba75c7188cb",
+  "reconstructedChoicesSHA256": "40a903aaea687e9371303bf7cf6ab53d6000d317049a6c8a3e406f0a36c007e8",
+  "gradesSHA256": "fe827dae6393c2edf584fe3f2b6409fafba83d96d9c68061f8095c58e6a3182f"
+}

@@ -1,0 +1,40 @@
+{
+  "driver": "native DSH AgentLoop, scripted model",
+  "runs": [
+    {
+      "session": "column-demo-0",
+      "result": {
+        "column": null,
+        "program": "leaf"
+      }
+    },
+    {
+      "session": "column-demo-1",
+      "result": {
+        "column": null,
+        "program": "leaf"
+      }
+    },
+    {
+      "session": "column-demo-2",
+      "result": {
+        "column": 1,
+        "program": "merged-path"
+      }
+    }
+  ],
+  "release": {
+    "parent": "leaf",
+    "program": "merged-path",
+    "witnesses": [
+      "0bda3b60e3656d1c12ba3e5b74c70f8f0dba64df0db043707922b9b2de9eee47",
+      "3e5a00dc5d9ec26f63d6195f40e61e165333d3af8b7210bae3f6828c0764a94b"
+    ],
+    "gained": 3,
+    "lost": 0,
+    "cases": 7
+  },
+  "artifact": "{\"version\":1,\"skill\":\"column\",\"program\":\"merged-path\"}\n",
+  "frozenWroteNewCommit": false,
+  "distinctVerifiedEpisodes": 2
+}

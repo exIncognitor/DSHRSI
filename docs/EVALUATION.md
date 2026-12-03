@@ -1,4 +1,27 @@
-# Working through a worksheet receipt
+# Evaluation
+
+## HiTab column addressing
+
+Given header cells, merge rectangles and a target label path, return a unique column index or abstain on ambiguity. We derive queries from the annotated header trees of [HiTab](https://github.com/microsoft/HiTab/tree/d179602662b490249baf068a76fbe4137029126e). Only the grader uses those trees. Results count an abstention on an ambiguous reference as correct. The confirmation panel uses all 540 dev tables, checked for overlap with train and test table IDs. Four invalid tables remain in the denominator.
+
+The leaf-label baseline searches each column for the final label and requires a unique matching column. The full-path baseline searches the unexpanded header cells for the whole path. The frozen skill expands merged headers before matching a contiguous label path. The host selected from six implemented procedures using verified development failures. The hand-configured reference uses that same procedure. In this experiment the DSH host used a scripted model to exercise the learning and release flow. The table comparison replays the resulting programs deterministically.
+
+With Node and pnpm as described in the README and Python 3.9+, run these commands from the repository root. The runner fetches the public data at a pinned revision and checks input hashes; no model key is needed.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+python bench/hitab_columns.py --confirmation evidence/hitab-column-transfer-v2.json
+python bench/hitab_columns.py evidence/hitab-column-transfer-v1.json
+```
+
+The [confirmation report](../evidence/hitab-column-transfer-v2.json) has all six arms, abstentions, whole-table scores and negative controls. The [earlier report](../evidence/hitab-column-transfer-v1.json) records a transfer failure on a separate panel of 538 test tables. These are comparisons on a derived addressing task. HiTab's published QA systems solve a different input-to-output task.
+
+## AppWorld test-normal
+
+The official Task Goal Completion metric scores each of 168 tasks by its final simulated state. The DSHRSI project's Python evaluation controller generated candidate trajectories in prior runs; the multi-trajectory study selected one end state per task before rescoring. Sixty-four tasks had a third candidate. On the same candidate pools the fixed first trajectory passed 137, first submitted passed 143, and the consensus selector passed the same 143 tasks. The scores describe this experimental controller. The native DSH plugin has its own paired evaluation below.
+
+[Aggregate audit counts](../evidence/appworld-selection-summary.json) · [Official benchmark](https://github.com/StonyBrookNLP/appworld) · [FlashRSI author-reported results](https://github.com/RUC-NLPIR/FlashRSI/tree/42d2a30d36e307ed8dee9ebedefeb22b0f651362#overall-results)
 
 A task provides a JSON batch of legal Excel ranges. The app must deliver the sum of their areas as a single `GRID[n]` receipt. Repeated ranges count separately. A fixed seed translates shapes drawn from public XlsxWriter workbooks to new legal coordinates. This is a derived application workload.
 

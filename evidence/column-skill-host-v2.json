@@ -1,0 +1,65 @@
+{
+  "driver": "native DSH AgentLoop, scripted model",
+  "runs": [
+    {
+      "session": "column-demo-0",
+      "result": {
+        "column": null,
+        "program": "leaf"
+      }
+    },
+    {
+      "session": "column-demo-1",
+      "result": {
+        "column": null,
+        "program": "leaf"
+      }
+    },
+    {
+      "session": "column-demo-2",
+      "result": {
+        "column": null,
+        "program": "merged-path"
+      }
+    },
+    {
+      "session": "column-demo-3",
+      "result": {
+        "column": null,
+        "program": "merged-path"
+      }
+    },
+    {
+      "session": "column-demo-4",
+      "result": {
+        "column": 1,
+        "program": "merged-band"
+      }
+    }
+  ],
+  "release": {
+    "parent": "merged-path",
+    "program": "merged-band",
+    "witnesses": [
+      "c6bcdf00afd5a0c63d52c37b0dc69dbf8ca086529ea49cc634445e9aa4cb0424",
+      "e6c53d2cf3282dc65f2485060c967df2db70853ae79c219cd19170080cada765"
+    ],
+    "gained": 1,
+    "lost": 0,
+    "cases": 9
+  },
+  "firstRelease": {
+    "parent": "leaf",
+    "program": "merged-path",
+    "witnesses": [
+      "0bda3b60e3656d1c12ba3e5b74c70f8f0dba64df0db043707922b9b2de9eee47",
+      "3e5a00dc5d9ec26f63d6195f40e61e165333d3af8b7210bae3f6828c0764a94b"
+    ],
+    "gained": 3,
+    "lost": 0,
+    "cases": 9
+  },
+  "artifact": "{\"version\":1,\"skill\":\"column\",\"program\":\"merged-band\"}\n",
+  "frozenWroteNewCommit": false,
+  "distinctVerifiedEpisodes": 4
+}

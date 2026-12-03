@@ -1,0 +1,104 @@
+{
+  "dataset": "HiTab derived column-addressing task, official dev table IDs",
+  "revision": "d179602662b490249baf068a76fbe4137029126e",
+  "files": {
+    "tables.zip": "c26f72f4a318c2a1a2c177f17d7cbc27db9e0bb4d30f0a7f53c037b0a15770b5",
+    "test_samples.jsonl": "cfb8296a23d4481757e1e9f63874085c90bc498386aa0b522c9ef3df65c1f339",
+    "dev_samples.jsonl": "567530ce270422d1f1bde767a732f5cb44ef2c717eacdfe43cb3ca6f990c2475",
+    "train_samples.jsonl": "25a3d58025bbf69322b2caa0b28a565e9c2db6aa61a1541d97c5d3f2ecc1d0fd"
+  },
+  "testQuestionsUsedForTableMembership": 1671,
+  "fixtureSHA256": "25e3577286345ca798c83f420b9c8f402c475c2a855282e7615fbd8d2b9c376d",
+  "hostSHA256": "9def82103e5876e96fb87651ffdd4e4cc2ba004fe55f556f49d45ca2f66e530d",
+  "tables": 540,
+  "queries": 4390,
+  "emptyTables": 0,
+  "invalidTables": 4,
+  "ambiguousReferencePaths": 25,
+  "programs": {
+    "disabled": "leaf",
+    "strongLabelSearch": "leaf-band",
+    "explicitBand": "path-band",
+    "firstRelease": "merged-path",
+    "learned": "merged-band",
+    "fixedFullProgram": "merged-band"
+  },
+  "arms": {
+    "disabled": {
+      "correct": 502,
+      "wrongColumn": 285,
+      "abstainedOnKnown": 3569,
+      "completeTables": 22
+    },
+    "strongLabelSearch": {
+      "correct": 1419,
+      "wrongColumn": 4,
+      "abstainedOnKnown": 2933,
+      "completeTables": 170
+    },
+    "explicitBand": {
+      "correct": 1879,
+      "wrongColumn": 4,
+      "abstainedOnKnown": 2473,
+      "completeTables": 84
+    },
+    "firstRelease": {
+      "correct": 294,
+      "wrongColumn": 1,
+      "abstainedOnKnown": 4061,
+      "completeTables": 36
+    },
+    "learned": {
+      "correct": 4327,
+      "wrongColumn": 0,
+      "abstainedOnKnown": 29,
+      "completeTables": 522
+    },
+    "fixedFullProgram": {
+      "correct": 4327,
+      "wrongColumn": 0,
+      "abstainedOnKnown": 29,
+      "completeTables": 522
+    }
+  },
+  "pairedQueries": {
+    "gained": 3829,
+    "lost": 4
+  },
+  "pairedTables": {
+    "gained": 512,
+    "lost": 1,
+    "tied": 27
+  },
+  "sources": {
+    "nsf": {
+      "tables": 27,
+      "queries": 175,
+      "floor": 65,
+      "learned": 173
+    },
+    "statcan": {
+      "tables": 236,
+      "queries": 1398,
+      "floor": 352,
+      "learned": 1394
+    },
+    "totto": {
+      "tables": 277,
+      "queries": 2817,
+      "floor": 85,
+      "learned": 2760
+    }
+  },
+  "negativeControl": {
+    "n": 540,
+    "correctRejections": {
+      "disabled": 449,
+      "strongLabelSearch": 326,
+      "explicitBand": 536,
+      "firstRelease": 536,
+      "learned": 536,
+      "fixedFullProgram": 536
+    }
+  }
+}

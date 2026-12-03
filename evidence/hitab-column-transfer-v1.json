@@ -1,0 +1,86 @@
+{
+  "dataset": "HiTab derived column-addressing task, official test table IDs",
+  "revision": "d179602662b490249baf068a76fbe4137029126e",
+  "files": {
+    "tables.zip": "c26f72f4a318c2a1a2c177f17d7cbc27db9e0bb4d30f0a7f53c037b0a15770b5",
+    "test_samples.jsonl": "cfb8296a23d4481757e1e9f63874085c90bc498386aa0b522c9ef3df65c1f339"
+  },
+  "testQuestionsUsedForTableMembership": 1584,
+  "fixtureSHA256": "dcc3f1a073bc73e6f6737492afb5b14b2ed83ad842d5b6c3b2e9d12d7a5e156f",
+  "hostSHA256": "ed40e0671f36b6ef8f8bb03bcf95180ea2f3527b44ea20e7562af193168fbefc",
+  "tables": 538,
+  "queries": 4411,
+  "emptyTables": 0,
+  "invalidTables": 9,
+  "ambiguousReferencePaths": 21,
+  "programs": {
+    "disabled": "leaf",
+    "explicitPath": "path",
+    "learned": "merged-path",
+    "fixedMergeAware": "merged-path"
+  },
+  "arms": {
+    "disabled": {
+      "correct": 520,
+      "wrongColumn": 318,
+      "abstainedOnKnown": 3501,
+      "completeTables": 23
+    },
+    "explicitPath": {
+      "correct": 439,
+      "wrongColumn": 1,
+      "abstainedOnKnown": 3899,
+      "completeTables": 15
+    },
+    "learned": {
+      "correct": 207,
+      "wrongColumn": 0,
+      "abstainedOnKnown": 4132,
+      "completeTables": 27
+    },
+    "fixedMergeAware": {
+      "correct": 207,
+      "wrongColumn": 0,
+      "abstainedOnKnown": 4132,
+      "completeTables": 27
+    }
+  },
+  "pairedQueries": {
+    "gained": 116,
+    "lost": 429
+  },
+  "pairedTables": {
+    "gained": 18,
+    "lost": 181,
+    "tied": 339
+  },
+  "sources": {
+    "statcan": {
+      "tables": 238,
+      "queries": 1414,
+      "floor": 373,
+      "learned": 181
+    },
+    "nsf": {
+      "tables": 22,
+      "queries": 130,
+      "floor": 34,
+      "learned": 7
+    },
+    "totto": {
+      "tables": 278,
+      "queries": 2867,
+      "floor": 113,
+      "learned": 19
+    }
+  },
+  "negativeControl": {
+    "n": 538,
+    "correctRejections": {
+      "disabled": 436,
+      "explicitPath": 529,
+      "learned": 529,
+      "fixedMergeAware": 529
+    }
+  }
+}
