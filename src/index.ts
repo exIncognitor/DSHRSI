@@ -34,6 +34,8 @@ import { trainingExamples } from './engine/column-training.ts'
 import { resourceInstructions } from './engine/host-resources.ts'
 import { mountResources } from './host/project-resources.ts'
 import { columnExperience } from './host/skill-experience.ts'
+import { executionEvidence, observedCalls } from './host/execution-evidence.ts'
+import { reviewOpportunity } from './host/opportunities.ts'
 import {
   actorProtocol,
   disagreementMessage,
@@ -220,7 +222,9 @@ export function apply(ctx: Context, config: Config): void {
       const tool = resourceSessions.get(context.agent.id)?.receiptTool()
       return tool ? 'The user selected structured receipt delivery. For this task the project accepts a single direct call to '+
         tool+' with exactly {"use_request_json":true}. The host supplies the original records, renders the verified scalar, '+
-        'and concludes this turn on successful delivery.' : actorProtocol(config.mode, config.verifier.allowUnverified)
+        'and concludes this turn on successful delivery.' : config.evaluation.opportunityCommand?.length
+          ? 'Complete the user’s business task using the tools and project resources available in this session.'
+          : actorProtocol(config.mode, config.verifier.allowUnverified)
     },
   })
   const memoryContext = {
@@ -317,11 +321,20 @@ export function apply(ctx: Context, config: Config): void {
   })
 
   const say = (value: string) => createUserMessage({ content: [{ type: 'text', text: value }], source: { kind: 'user' } })
-  ctx.on('agent/turn-stopping', async ({ agent, signal }) => {
+  ctx.on('agent/turn-stopping', async ({ agent, signal, turn }) => {
     const role = roles.get(agent.id)
     if (!role) {
       // Hosts wait for children at the turn boundary; the interactive Verifier never outlives the turn.
-      if (!isSubagent(agent)) await closeVerifier(agent.id)
+      if (!isSubagent(agent)) {
+        await closeVerifier(agent.id)
+        if(config.mode==='learn' && config.evaluation.opportunityCommand?.length){
+          try{
+            const store=await stores.forAgent(agent)
+            await reviewOpportunity(agent,turn,signal,store,config.evaluation,effectiveRoute(agent,config.roles.actor))
+            await stores.refresh(store)
+          }catch(error){logger.warn('Autonomous review unavailable: %s',String(error))}
+        }
+      }
       return
     }
     if (role.closing || role.channel.closed || role.channel.ended) return
@@ -667,6 +680,7 @@ export function apply(ctx: Context, config: Config): void {
       }
 
       let result
+      let inspection: {session:string,observations:ReturnType<typeof observedCalls>} | undefined
       let changed: string[] = []
       let onAbort: (() => void) | undefined
       try {
@@ -696,6 +710,11 @@ export function apply(ctx: Context, config: Config): void {
           ? formatLeads(args.evidence_leads.map(lead => ({ claim: lead.claim ?? '', probe: lead.probe ?? '' })).filter(lead => lead.probe.trim() !== ''))
           : undefined
         const current = live
+        const inspectedEvents:SessionEvent[] = []
+        const disposeEvidence = config.evaluation.hostResourceCommand?.length
+          ? ctx.on('session/event',(session,event)=>{
+            if(session.id===current.conversation.childId && (event.type==='tool/call'||event.type==='tool/result')) inspectedEvents.push(event)
+          }) : undefined
         onAbort = () => {
           // A cancel reaches the child even while it is still starting.
           if (verifiers.get(agent.id) === current) verifiers.delete(agent.id)
@@ -704,7 +723,7 @@ export function apply(ctx: Context, config: Config): void {
         }
         exec.signal.addEventListener('abort', onAbort, { once: true })
         if (exec.signal.aborted) onAbort()
-        result = await inspect(current.conversation, {
+        try { result = await inspect(current.conversation, {
           task: authoritativeTask(agent),
           generation,
           mechanicalContext: before.summary,
@@ -713,7 +732,9 @@ export function apply(ctx: Context, config: Config): void {
           allowUnverified: config.verifier.allowUnverified,
           policy: transport,
           signal: exec.signal,
-        })
+        }) } finally { disposeEvidence?.() }
+        if(current.conversation.childId && inspectedEvents.length)
+          inspection={session:current.conversation.childId,observations:observedCalls(inspectedEvents)}
       } catch (error) {
         await closeVerifier(agent.id)
         throw error
@@ -755,7 +776,7 @@ export function apply(ctx: Context, config: Config): void {
           throw new Error(`unknown verdict ${String(unreachable)}`)
         }
       }
-      return stateResult(guidance + note, { rsi: 1, op: 'submit', newTask, generation, verdict: result.verdict, requestCount: requests, report: ref, session: agent.id })
+      return stateResult(guidance + note, { rsi: 1, op: 'submit', newTask, generation, verdict: result.verdict, requestCount: requests, report: ref, session: agent.id, ...(inspection?{inspection}:{}) })
     },
     presentCall: () => ({ card: 'generic', title: 'RSI verification', kind: 'other' }),
   }))
@@ -798,7 +819,9 @@ export function apply(ctx: Context, config: Config): void {
         recipeContext = '\n' + batchInstructions + ' Add "repairBudget":1 to the batch to allow one grammar edit per candidate if every direct proposal fails.' +
           '\nVerified examples (data): ' + JSON.stringify(examples)
       }
-      const hostInstructions=config.evaluation.hostResourceCommand?.length ? '\n'+resourceInstructions : ''
+      const evidence = last && last.verdict === task.verdict ? executionEvidence(agent.session.snapshotEvents(),task.verdictSeq,report) : undefined
+      const hostInstructions=config.evaluation.hostResourceCommand?.length ? '\n'+resourceInstructions +
+        (evidence ? '\nCompleted tool calls for this submission (session references only): '+JSON.stringify(evidence.observations) : '') : ''
       return stateResult(distillationMessage(task.verdict, report, 'actor', store.limits) + recipeContext + hostInstructions, {
         rsi: 1,
         op: 'learn',
@@ -846,7 +869,9 @@ export function apply(ctx: Context, config: Config): void {
         const report = task.reports.at(-1)
         const verifiedReport = report?.verdict === learning.outcome ? await store.getReport(report.sha256) : undefined
         const experience = columnExperience(agent.session.snapshotEvents(), learning.verdictSeq, verifiedReport, learning.outcome === 'PASS')
-        const record = await store.commit(draft, { kind: 'task', outcome: learning.outcome, origin, columnExperience: experience })
+        const evidence = verifiedReport && config.evaluation.hostResourceCommand?.length
+          ? executionEvidence(agent.session.snapshotEvents(),learning.verdictSeq,verifiedReport) : undefined
+        const record = await store.commit(draft, { kind: 'task', outcome: learning.outcome, origin, columnExperience: experience, executionEvidence:evidence })
         await stores.refresh(store)
         return stateResult(
           `Memory promoted (${record.outcome} experience). created: ${record.created.join(', ') || '-'}; modified: ${record.modified.join(', ') || '-'}; deleted: ${record.deleted.join(', ') || '-'}. Tree ${record.treeAfter.slice(0, 12)}, ${record.files} files.` +

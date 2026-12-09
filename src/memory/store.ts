@@ -28,6 +28,7 @@ export type EpisodeKind = 'practice' | 'target' | 'task'
 export type TerminalOutcome = 'PASS' | 'FAIL'
 
 export interface CommitRecord {
+  executionEvidence?: import('../host/execution-evidence.ts').ExecutionEvidence
   hostRelease?: ResourceReceipt
   recipeRelease?: ReturnType<typeof chooseRecipe>['trial'] & {sha256: string, evaluated: ReturnType<typeof chooseRecipe>['evaluated'],search?:SearchTrace}
   columnExperience?: SkillExperience
@@ -49,6 +50,7 @@ export interface CommitRecord {
 }
 
 export interface CommitMeta {
+  executionEvidence?: CommitRecord['executionEvidence']
   columnExperience?: SkillExperience
   kind: EpisodeKind
   outcome: TerminalOutcome
@@ -204,6 +206,7 @@ interface PendingCommit {
 }
 
 export interface MemoryStoreOptions {
+  requiredInspectionTool?: string
   hostResourceTrial?: DevelopmentTrial
   developmentTrial?: DevelopmentTrial
   keepHistory: boolean
@@ -828,6 +831,10 @@ export class MemoryStore {
     if (lastHost && (priorResource ?? null)!==lastHost.digest) throw new Error('Invalid published host resources')
     let hostRelease: ResourceReceipt | undefined
     if (after[resourceFile]?.sha256!==priorResource) {
+      const required=this.options.requiredInspectionTool
+      if(required && meta.kind==='task' && (!meta.executionEvidence?.observations.some(row=>!row.error) ||
+        !meta.executionEvidence.inspection?.observations.some(row=>row.tool===required && !row.error)))
+        throw new Error('Executable release requires a completed task observation and independent inspection with '+required)
       const grade=this.options.hostResourceTrial
       if (!grade) throw new Error('Configure evaluation.hostResourceCommand to publish a project prompt or tool')
       const parent=lastHost?.digest ? await readFile(join(this.canonicalDir,resourceFile),'utf8') : undefined
@@ -835,6 +842,7 @@ export class MemoryStore {
         report => this.#recordTrial(draft.episode, 'host-resources', report))
     }
     const record: CommitRecord = {
+      ...(meta.executionEvidence ? {executionEvidence:meta.executionEvidence} : {}),
       ...(hostRelease ? {hostRelease} : {}),
       ...(recipeRelease ? {recipeRelease} : {}),
       ...(meta.columnExperience ? {columnExperience: meta.columnExperience} : {}),

@@ -79,6 +79,7 @@ export class StoreRegistry {
       const created = new MemoryStore(root, this.config.memory, {
         keepHistory: this.config.memory.keepHistory,
         audit: this.#audit,
+        requiredInspectionTool:this.config.evaluation.requiredInspectionTool?.trim(),
         developmentTrial: this.#trial,
         hostResourceTrial: this.config.evaluation.hostResourceCommand?.length
           ? commandPanel(this.config.evaluation.hostResourceCommand, (this.config.evaluation.developmentTimeoutSec ?? 120)*1000, this.config.evaluation.promotionRule)

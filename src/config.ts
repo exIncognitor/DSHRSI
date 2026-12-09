@@ -53,6 +53,9 @@ export interface ExplorationConfig {
 }
 
 export interface EvaluationConfig {
+  opportunityCommand?: string[]
+  opportunityTerms?: string[]
+  requiredInspectionTool?: string
   hostResourceCommand?: string[]
   hostToolExposure?: 'all'|'search'
   promotionRule?: 'no_regression' | 'family_sign'
@@ -157,6 +160,9 @@ export const Config: Schema<Config> = Schema.object({
       .description('Whether the Curriculum may read Actor memory as evidence (RSIAgent ablation: none).'),
   }).default({}),
   evaluation: Schema.object({
+      opportunityCommand: Schema.array(Schema.string()).default([]).description('Trusted read-only business acceptance command at ordinary main-turn completion. Empty disables autonomous review.'),
+      opportunityTerms: Schema.array(Schema.string()).default([]).description('Optional request substrings selecting tasks covered by the acceptance contract.'),
+      requiredInspectionTool: Schema.string().default('').description('For interactive executable releases, require a completed Actor observation and a successful call to this read-only tool by the independent Verifier in the same inspection. Also configure hostResourceCommand and allow the tool to the Verifier.'),
     hostResourceCommand: Schema.array(Schema.string()).default([]).description('Trusted paired grader argv for publishing project Actor prompts and QuickJS tools. Receives only the previous and proposed resource bundle.'),
     hostToolExposure: Schema.union(['search','all']).default('search').description('Expose the published library by top-two discovery, or list all tool schemas in the main session.'),
     promotionRule: Schema.union(['no_regression', 'family_sign']).default('no_regression')

@@ -78,6 +78,10 @@ flowchart TD
 
 ## 快速开始
 
+[下载桌面安装包 v0.4.0](https://github.com/exIncognitor/DSHRSI/releases/download/v0.4.0/dsh-rsi-desktop-0.4.0.tgz) · [四分钟演示：从错误交件到新会话复用](docs/INTERVIEW-DEMO.md)
+
+在桌面插件列表选择添加并填入下载的本地文件路径。普通回合自主复核需由项目配置独立业务验收器，发布候选还需要开发评分器。面试演示提供两者。
+
 使用 Node.js 22.19+ 的 22.x 版本或 Node.js 24+，以及 pnpm 10。探索模式使用 DSH 0.2.1-alpha.2。
 
 ```bash
