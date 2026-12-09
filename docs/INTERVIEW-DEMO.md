@@ -4,7 +4,7 @@
 
 ## 面试前准备
 
-下载 [DSHRSI 0.4.0 桌面安装包](https://github.com/exIncognitor/DSHRSI/releases/download/v0.4.0/dsh-rsi-desktop-0.4.0.tgz)。在 DeepSeek Harness 桌面版的插件列表选择添加，粘贴下载文件的绝对路径。第一次安装需要能取得 npm 依赖。列表中应出现 `dsh-rsi`，按界面提示重载，再开新会话。安装包内只有插件运行文件；下面的演示脚本和业务评分器在源码仓库里。
+下载 [DSHRSI 0.4.1 桌面安装包](https://github.com/exIncognitor/DSHRSI/releases/download/v0.4.1/dsh-rsi-desktop-0.4.1.tgz)。在 DeepSeek Harness 桌面版的插件列表选择添加，粘贴下载文件的绝对路径。第一次安装需要能取得 npm 依赖。列表中应出现 `dsh-rsi`，按界面提示重载，再开新会话。安装包内只有插件运行文件；下面的演示脚本和业务评分器在源码仓库里。
 
 提前装好源码依赖，使用 Node.js 22.19+ 的 22.x 或 24+、pnpm 10。第一次在干净电脑上运行：
 

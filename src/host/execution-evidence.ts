@@ -39,7 +39,7 @@ export function executionEvidence(events:readonly SessionEvent[], verdictSeq:num
   const verdict=events[index]
   if (!verdict || (verdict.type!=='tool/result' && verdict.type!=='tool/ptc-dispatch')) return undefined
   const meta = z.object({rsi:z.literal(1),op:z.literal('submit'),verdict:z.enum(['PASS','FAIL']),
-    report:z.object({sha256:digest}),inspection:inspectionSchema.optional()}).safeParse(verdict.data.meta)
+    report:z.object({sha256:digest}),inspection:inspectionSchema.optional()}).safeParse((verdict.data as {meta?:unknown}).meta)
   if (!meta.success || meta.data.report.sha256!==sha256(report)) return undefined
   const prior=events.slice(0,index)
   const start=prior.findLastIndex(e=>e.type==='user/message' && e.data.source.kind==='user')
