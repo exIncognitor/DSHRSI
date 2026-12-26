@@ -744,11 +744,11 @@ export class MemoryStore {
    * processes; a draft whose base is no longer canonical is refused rather than
    * silently overwriting a sibling commit.
    */
-  commit(draft: MemoryDraft, meta: CommitMeta): Promise<CommitRecord> {
-    return this.#serial(() => this.#locked(() => this.#commit(draft, meta)))
+  commit(draft: MemoryDraft, meta: CommitMeta, fallback?: {trial:DevelopmentTrial, expectedTree:string}): Promise<CommitRecord> {
+    return this.#serial(() => this.#locked(() => this.#commit(draft, meta, fallback)))
   }
 
-  async #commit(draft: MemoryDraft, meta: CommitMeta): Promise<CommitRecord> {
+  async #commit(draft: MemoryDraft, meta: CommitMeta, fallback?: {trial:DevelopmentTrial, expectedTree:string}): Promise<CommitRecord> {
     if (await this.frozen()) throw new MemoryFrozenError()
     await this.#resolvePending()
     // The same experience is promoted once: by episode, and by the verdict it came from (a session and its forks).
@@ -814,12 +814,15 @@ export class MemoryStore {
     }
 
     const afterHash = manifestHash(after)
+    if(fallback && afterHash!==fallback.expectedTree)throw new Error('Reviewed draft changed before publication')
     let trial: TrialReport | undefined
-    if (this.options.developmentTrial && beforeHash !== afterHash) {
+    const developmentTrial = this.options.developmentTrial ??
+      (after[resourceFile]?.sha256 === before[resourceFile]?.sha256 ? fallback?.trial : undefined)
+    if (developmentTrial && beforeHash !== afterHash) {
       const toText = (entries: Map<string, Buffer>) => Object.fromEntries(
         [...entries].map(([path, value]) => [path, value.toString('utf8')]),
       )
-      trial = await this.options.developmentTrial({
+      trial = await developmentTrial({
         parent: toText(await walk(this.canonicalDir)), candidate: toText(files),
         parentHash: beforeHash, candidateHash: afterHash,
       })
@@ -835,7 +838,7 @@ export class MemoryStore {
       if(required && meta.kind==='task' && (!meta.executionEvidence?.observations.some(row=>!row.error) ||
         !meta.executionEvidence.inspection?.observations.some(row=>row.tool===required && !row.error)))
         throw new Error('Executable release requires a completed task observation and independent inspection with '+required)
-      const grade=this.options.hostResourceTrial
+      const grade=this.options.hostResourceTrial ?? fallback?.trial
       if (!grade) throw new Error('Configure evaluation.hostResourceCommand to publish a project prompt or tool')
       const parent=lastHost?.digest ? await readFile(join(this.canonicalDir,resourceFile),'utf8') : undefined
       hostRelease=await gradeResources(parent,files.get(resourceFile)?.toString('utf8'),grade,

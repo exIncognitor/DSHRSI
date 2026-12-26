@@ -2,6 +2,40 @@
 
 [Cross-domain studies and offline replay](TRANSFER-STUDIES.md)
 
+## Structured transfer
+
+A business request contains a specification, one JSON block and an exact-output contract. No learning instruction, prewritten solver, shell or business-specific grader is exposed to the Actor. The sessions used the DSH AgentLoop in a test host, `deepseek-v4.1-flash-1214`, temperature 0, thinking off, at most four Actor steps and 900 output tokens per step. The full plugin had a separate cap of 19 model calls for built-in review, diagnosis and trial replay. Equal execution budgets do not imply equal total cost.
+
+The main study used 12 rules and five independent empty projects per rule. Each trained on one request. The transfer condition used a different input in a fresh frozen session with the same rule. A correct result had to match the entire trimmed response. The empty baseline used the same plugin with an empty frozen project, not the original DSH host.
+
+| Configuration | Correct on the same 60 new inputs |
+|---|---:|
+| A · DSH without the plugin | 4 |
+| B · One reflection without persistence | 10 |
+| C · May propose text or keep current state | 2 |
+| D · May propose executable tools or keep current state | 49 |
+| E · Full proposal options | 50 |
+| Empty · Same plugin without learned resources | 3 |
+
+Of 57 initial errors in E, 52 triggered a learning attempt. Five cases were inconclusive. Two proposals fixed the initial failure but added no target gain. The three correct answers did not trigger learning. Compared with D, E rescued eight cases but lost seven. On unrelated tasks E scored 37/60 versus 38/60 for empty. Learning cost 671 model requests. Transfer cost 110 for E versus 60 for empty.
+
+The text ablation is restricted to the 50 projects that published a skill. With the same code provided only as text, 2/50 succeeded. Executing the tool gave 50/50. Arm C published no text in this run and answers a different question. A second cold-start panel used 60 distinct rules, one project per rule, with one new input per project. Its empty and learned scores were 11/60 and 32/60. Never combine these denominators.
+
+### Offline checks
+
+```bash
+node experiments/scale/replay.mjs
+# Optional independent scoring with Python 3.11+
+node experiments/scale/replay.mjs --crosscheck
+# After pnpm install --frozen-lockfile and pnpm run build
+node experiments/scale/replay.mjs --tool
+node --test experiments/scale/eligibility.test.mjs
+```
+
+The [public receipts](../evidence/structured-transfer-v1.json) bind each generated request to SHA-256 digests of the recorded replies. Interrupted sessions count as failures. The [replay](../experiments/scale/replay.mjs) recomputes expected answers from generated data, checks the request bindings and counts exact matches. It does not resample the model or independently authenticate the original sessions. The study source fingerprint identifies the frozen run, which predates the compact retry for truncated or duplicated checks. Raw prompts, local paths, credentials and provider transcripts are excluded.
+
+The optional tool check executes the released p00 function through the plugin’s QuickJS runtime on both saved input distributions. Device 0 had no interval before second 11, but the original answer also attributed device 3’s [0,13) interval to it. This added 11 seconds to the first answer (401 instead of 390). On the transfer input the correct result was 360, versus 392 from the empty plugin. The opt-in compatibility experiment in `eligibility.mjs` is separate from default retrieval.
+
 ## HiTab column addressing
 
 Given header cells, merge rectangles and a target label path, return a unique column index or abstain on ambiguity. We derive queries from the annotated header trees of [HiTab](https://github.com/microsoft/HiTab/tree/d179602662b490249baf068a76fbe4137029126e). Only the grader uses those trees. Results count an abstention on an ambiguous reference as correct. The confirmation panel uses all 540 dev tables, checked for overlap with train and test table IDs. Four invalid tables remain in the denominator.

@@ -9,6 +9,7 @@ const toolSchema = z.object({
   name: z.string().regex(/^rsi_ext_[a-z][a-z0-9_]{0,39}$/),
   description: z.string().trim().min(1).max(512),
   source: z.string().trim().min(1).max(8192),
+  contextTerms: z.array(z.string().regex(/^[a-f0-9]{12}$/)).max(80).optional(),
   requires: z.array(z.string().regex(/^rsi_ext_[a-z][a-z0-9_]{0,39}$/)).max(8).default([]),
 }).strict()
 const bundleSchema = z.object({
@@ -21,6 +22,7 @@ const bundleSchema = z.object({
     instruction: z.string().min(1).max(2048).optional(),
   }).strict().optional(),
   actorPrompt: z.string().max(4096),
+  promptTerms: z.array(z.string().regex(/^[a-f0-9]{12}$/)).max(80).optional(),
   tools: z.array(toolSchema).max(24),
 }).strict().refine(b => new Set(b.tools.map(t=>t.name)).size === b.tools.length, 'Duplicate extension tool name')
 export type HostResources = z.infer<typeof bundleSchema>

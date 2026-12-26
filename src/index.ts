@@ -32,7 +32,7 @@ import { rankPractice } from './engine/practice.ts'
 import { observeColumn, batchInstructions } from './engine/column-recipe.ts'
 import { trainingExamples } from './engine/column-training.ts'
 import { resourceInstructions } from './engine/host-resources.ts'
-import { mountResources } from './host/project-resources.ts'
+import { mountResources, requestJson } from './host/project-resources.ts'
 import { columnExperience } from './host/skill-experience.ts'
 import { executionEvidence, observedCalls } from './host/execution-evidence.ts'
 import { reviewOpportunity } from './host/opportunities.ts'
@@ -154,13 +154,21 @@ export function apply(ctx: Context, config: Config): void {
   const roles = new RoleRegistry()
   const stores = new StoreRegistry(config)
   const resourceSessions = new Map<string,ReturnType<typeof mountResources>>()
+  const ordinaryMasks = new Map<string,()=>void>()
+  const clearMask=(id:string)=>{
+    ordinaryMasks.get(id)?.()
+    ordinaryMasks.delete(id)
+  }
   const unmountResources = (id:string) => {
     const active=resourceSessions.get(id)
     if (!active) return
     resourceSessions.delete(id)
     active.dispose()
   }
-  ctx.effect(()=>()=>{for (const agent of resourceSessions.keys()) unmountResources(agent)})
+  ctx.effect(()=>()=>{
+    for(const id of ordinaryMasks.keys())clearMask(id)
+    for(const id of resourceSessions.keys())unmountResources(id)
+  })
   const verifiers = new Map<string, LiveVerifier>()
   const frozenByConfig = config.mode === 'frozen'
   const transport: TransportPolicy = { ...config.transport }
@@ -224,7 +232,14 @@ export function apply(ctx: Context, config: Config): void {
         tool+' with exactly {"use_request_json":true}. The host supplies the original records, renders the verified scalar, '+
         'and concludes this turn on successful delivery.' : config.evaluation.opportunityCommand?.length
           ? 'Complete the user’s business task using the tools and project resources available in this session.'
-          : actorProtocol(config.mode, config.verifier.allowUnverified)
+          : config.evaluation.automaticReview
+            ? [
+                '## Recursive self-improvement protocol (dsh-rsi)',
+                'Complete the user task directly. The host handles ordinary review after the turn. Reserve rsi_submit, rsi_learn and manual memory edits for explicit requests for verification or learning.',
+                'Use a project tool only when its purpose and input fields match. Bind the user JSON with use_request_json:true. If none fits, solve directly and do not repeatedly search for a tool.',
+                'When the inventory is empty skip memory lookups. Never read tool source as a substitute for calling an applicable tool.',
+              ].join('\n')
+            : actorProtocol(config.mode, config.verifier.allowUnverified)
     },
   })
   const memoryContext = {
@@ -234,7 +249,11 @@ export function apply(ctx: Context, config: Config): void {
     text: (context: { agent?: Agent }) => {
       if (context.agent === undefined || isSubagent(context.agent)) return ''
       const inventory = stores.inventory(stores.memoryRoot(stores.projectDir(context.agent)))
-      return inventory === undefined ? '' : memoryPreamble(inventory, config.promptInventory)
+      if(inventory===undefined)return ''
+      const notes=config.evaluation.automaticReview && !config.evaluation.opportunityCommand?.length
+        ? inventory.filter(entry=>entry.path!=='host/actor-resources.v1.json') : inventory
+      if(!notes.length && ordinaryMasks.has(context.agent.id))return ''
+      return memoryPreamble(notes, config.promptInventory)
     },
   }
   ctx.systemPrompt.context(memoryContext)
@@ -270,6 +289,7 @@ export function apply(ctx: Context, config: Config): void {
     return undefined
   })
   ctx.on('agent/disposed', ({ agent }) => {
+    clearMask(agent.id)
     unmountResources(agent.id)
     // Drafts survive disposal: the session can be resumed and its learning phase continued.
     void closeVerifier(agent.id)
@@ -277,9 +297,23 @@ export function apply(ctx: Context, config: Config): void {
   // DSH assembles schemas after claiming the inbox, before appending user/message to the session log.
   ctx.on('agent/inbox/claimed', ({ agent, message }) => {
     const active = resourceSessions.get(agent.id)
-    if (!active || (message.source.kind !== 'user' && roles.get(agent.id)?.role !== 'actor')) return
+    if (message.source.kind !== 'user' && roles.get(agent.id)?.role !== 'actor') return
     const query = message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join(' ')
-    active.select(query)
+    active?.select(query)
+    if(isSubagent(agent) || roles.get(agent.id) || !config.evaluation.automaticReview ||
+       config.evaluation.opportunityCommand?.length || config.evaluation.hostResourceCommand?.length)return
+    clearMask(agent.id)
+    // Do not spend the Actor's turn searching an empty corpus or invoking role-only tools.
+    // Explicit RSI work and the following user turn retain their normal tool surface.
+    if(!requestJson(query) || !/(?:只返回|只输出|return only|output only)/i.test(query) || taskOf(agent).learning ||
+       /rsi_|学习|经验|验收|复核|验证|练习|探索|memory|verify|learn|explore/i.test(query))return
+    const inventory=stores.inventory(stores.memoryRoot(stores.projectDir(agent)))
+    const deny=['rsi_submit','rsi_handoff','rsi_notes','rsi_rank_practice','rsi_explore','rsi_memory_write','rsi_memory_delete','rsi_memory_commit','rsi_learn']
+    if(inventory && inventory.every(x=>x.path==='host/actor-resources.v1.json'))
+      deny.push('rsi_memory_list','rsi_memory_read','rsi_memory_search')
+    if(!/column|worksheet|spreadsheet|单元格|列号|表头/i.test(query))deny.push('rsi_resolve_column')
+    if(typeof agent.ctx.tools.restrict==='function')
+      ordinaryMasks.set(agent.id,agent.ctx.tools.restrict({deny:deny.filter(name=>agent.ctx.tools.get(name,agent))}))
   })
   ctx.on('session/event', (session, event) => {
     // Backstop for turns that end without turn-stopping (errors, aborts): no Verifier outlives its turn.
@@ -327,10 +361,10 @@ export function apply(ctx: Context, config: Config): void {
       // Hosts wait for children at the turn boundary; the interactive Verifier never outlives the turn.
       if (!isSubagent(agent)) {
         await closeVerifier(agent.id)
-        if(config.mode==='learn' && config.evaluation.opportunityCommand?.length){
+        if(config.mode==='learn' && (config.evaluation.opportunityCommand?.length || config.evaluation.automaticReview)){
           try{
             const store=await stores.forAgent(agent)
-            await reviewOpportunity(agent,turn,signal,store,config.evaluation,effectiveRoute(agent,config.roles.actor))
+            await reviewOpportunity(agent,turn,signal,store,config.evaluation,effectiveRoute(agent,config.roles.actor), effectiveRoute(agent,config.roles.verifier))
             await stores.refresh(store)
           }catch(error){logger.warn('Autonomous review unavailable: %s',String(error))}
         }

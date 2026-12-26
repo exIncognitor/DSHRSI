@@ -2,7 +2,15 @@
 
 ## How it works
 
-### Everyday tasks (interactive)
+### Automatic review on main
+
+In learn mode, a completed task with a verifiable output contract, tool error, repeated call or correction can trigger a review without an explicit submission. A configured `evaluation.opportunityCommand` takes precedence. Otherwise two independent calls to the configured Verifier model propose check programs. They must agree on the original input and distinct target, retention and boundary probes. Ambiguity, disagreement and insufficient evidence withhold learning.
+
+The Actor can keep the current state, propose a note or edit project resources. Built-in replay supports bounded text-output tasks. It requires a gain on a new target and rejects regressions. File side effects, replacing existing tools and changing final delivery need project-specific coverage. Frozen projects do not learn.
+
+Built-in review is enabled by default and can make additional requests using the configured provider. Only enable it for tasks whose contents can be sent to that provider. Set `evaluation.automaticReview: false` to disable it, or adjust `evaluation.reviewRequests` (0–24, default 19). Trusted project commands have separate settings. The v0.4.1 desktop archive predates this feature. See the [study design and limitations](EVALUATION.md#structured-transfer).
+
+### Explicit interactive review
 
 The main agent is the Actor. The plugin adds the RSI protocol to its system prompt and puts a names-and-sizes memory inventory in the runtime context.
 

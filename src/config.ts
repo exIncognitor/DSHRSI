@@ -53,6 +53,8 @@ export interface ExplorationConfig {
 }
 
 export interface EvaluationConfig {
+  automaticReview?: boolean
+  reviewRequests?: number
   opportunityCommand?: string[]
   opportunityTerms?: string[]
   requiredInspectionTool?: string
@@ -160,7 +162,9 @@ export const Config: Schema<Config> = Schema.object({
       .description('Whether the Curriculum may read Actor memory as evidence (RSIAgent ablation: none).'),
   }).default({}),
   evaluation: Schema.object({
-      opportunityCommand: Schema.array(Schema.string()).default([]).description('Trusted read-only business acceptance command at ordinary main-turn completion. Empty disables autonomous review.'),
+      automaticReview: Schema.boolean().default(true).description('Review observable work at main turn end when no project checker is configured.'),
+      reviewRequests: Schema.natural().min(0).max(24).default(19).description('Per-turn model call cap for built-in review including diagnosis and paired replay.'),
+      opportunityCommand: Schema.array(Schema.string()).default([]).description('Trusted read-only business acceptance command at ordinary main-turn completion. Empty uses the built-in independent review.'),
       opportunityTerms: Schema.array(Schema.string()).default([]).description('Optional request substrings selecting tasks covered by the acceptance contract.'),
       requiredInspectionTool: Schema.string().default('').description('For interactive executable releases, require a completed Actor observation and a successful call to this read-only tool by the independent Verifier in the same inspection. Also configure hostResourceCommand and allow the tool to the Verifier.'),
     hostResourceCommand: Schema.array(Schema.string()).default([]).description('Trusted paired grader argv for publishing project Actor prompts and QuickJS tools. Receives only the previous and proposed resource bundle.'),
